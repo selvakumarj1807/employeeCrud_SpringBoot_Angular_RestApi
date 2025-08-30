@@ -1,0 +1,36 @@
+<div class="card mx-auto" style="max-width:700px;">
+  <div class="card-body">
+    <h3>{{ isEdit ? 'Update Employee' : 'Add Employee' }}</h3>
+
+    <!-- Reactive form binding works because ReactiveFormsModule is imported -->
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+      <div class="mb-3">
+        <label>First Name</label>
+        <input class="form-control" formControlName="firstName">
+        <div *ngIf="form.get('firstName')?.touched && form.get('firstName')?.invalid" class="text-danger">
+          First name is required.
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label>Last Name</label>
+        <input class="form-control" formControlName="lastName">
+        <div *ngIf="form.get('lastName')?.touched && form.get('lastName')?.invalid" class="text-danger">
+          Last name is required.
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label>Email</label>
+        <input class="form-control" formControlName="emailId">
+        <div *ngIf="form.get('emailId')?.touched && form.get('emailId')?.invalid" class="text-danger">
+          Enter a valid email.
+        </div>
+      </div>
+
+      <button class="btn btn-primary" type="submit">{{ isEdit ? 'Update' : 'Save' }}</button>
+      <button class="btn btn-secondary ms-2" type="button" (click)="cancel()">Cancel</button>
+    </form>
+  </div>
+</div>
